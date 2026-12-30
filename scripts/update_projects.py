@@ -3,6 +3,7 @@
 A repo is left out if it is a fork, is archived, is listed in SKIP,
 or has the topic "no-portfolio" on GitHub.
 """
+
 import json
 import os
 import re
@@ -11,19 +12,27 @@ from html import escape
 from pathlib import Path
 
 USER = "Debkumar-Baksi"
-SKIP = {USER.lower(), f"{USER.lower()}.github.io"}  # the profile README and this website
+SKIP = {
+    USER.lower(),
+    f"{USER.lower()}.github.io",
+}  # the profile README and this website
 HIDE_TOPIC = "no-portfolio"
 OUT = Path(__file__).resolve().parent.parent / "projects.html"
 
 
 def fetch_repos():
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "portfolio-updater"}
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "portfolio-updater",
+    }
     if token := os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {token}"
     repos, page = [], 1
     while True:
         url = f"https://api.github.com/users/{USER}/repos?per_page=100&sort=created&page={page}"
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+        with urllib.request.urlopen(
+            urllib.request.Request(url, headers=headers), timeout=30
+        ) as r:
             batch = json.load(r)
         repos += batch
         if len(batch) < 100:
@@ -46,7 +55,11 @@ def row(repo):
     text = f"<p>{escape(repo['description'])}</p>" if repo["description"] else ""
     facts = ", ".join(filter(None, [repo["language"], repo["created_at"][:4]]))
     site = (repo["homepage"] or "").strip()
-    live = f' <a href="{escape(site)}">Live site</a>' if site.startswith(("https://", "http://")) else ""
+    live = (
+        f' <a href="{escape(site)}">Live site</a>'
+        if site.startswith(("https://", "http://"))
+        else ""
+    )
     return (
         f'    <li><b><a href="{escape(repo["html_url"])}">{escape(name)}</a></b>'
         f"<div>{text}<small>{escape(facts)}{live}</small></div></li>"
@@ -107,7 +120,9 @@ small a{margin-left:16px;font-weight:700}
 
 
 def main():
-    repos = sorted(filter(wanted, fetch_repos()), key=lambda r: r["created_at"], reverse=True)
+    repos = sorted(
+        filter(wanted, fetch_repos()), key=lambda r: r["created_at"], reverse=True
+    )
     if not repos:
         raise SystemExit("GitHub returned no projects; keeping the existing page.")
     html = PAGE.replace("@USER@", USER).replace("@COUNT@", str(len(repos)))
