@@ -11,7 +11,7 @@ from html import escape
 from pathlib import Path
 
 USER = "Debkumar-Baksi"
-SKIP = {USER.lower(), "dkbaksi"}  # the profile README and this website
+SKIP = {USER.lower(), f"{USER.lower()}.github.io"}  # the profile README and this website
 HIDE_TOPIC = "no-portfolio"
 OUT = Path(__file__).resolve().parent.parent / "projects.html"
 
