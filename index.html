@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debkumar Baksi</title>
+<meta name="claude:search" content="Personal portfolio website of Debkumar Baksi, engineer and developer. Shows projects, research, hackathon results, tools and contact links. Lilac and oxblood with very large type, and a draggable bar that switches a name between a digital waveform and its bits.">
+<meta name="description" content="Debkumar Baksi, engineer and developer from Kolkata, India. Machine learning, systems and things rebuilt from scratch.">
+<meta property="og:title" content="Debkumar Baksi, engineer | developer">
+<meta property="og:description" content="I rebuild things to find out how they work.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#cbbcff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23cbbcff' d='M0 0h16v32H0z'/%3E%3Cpath fill='%2332091a' d='M16 0h16v32H16z'/%3E%3Cpath fill='%23ff5a36' d='M13 0h6v32h-6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+:root{--lilac:#cbbcff;--pale:#f0ecff;--ox:#32091a;--red:#ff5a36;--g:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color-scheme:light;background:var(--lilac);color:var(--ox);font:400 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+ul{list-style:none;padding:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(44px,9vw,148px)}
+h3{font-size:clamp(38px,7vw,112px)}
+.band{padding:clamp(72px,11vw,180px) var(--g)}
+.dark{background:var(--ox);color:var(--lilac)}
+.pale{background:var(--pale)}
+.big{font-size:clamp(20px,2vw,30px);line-height:1.35;max-width:32em;text-wrap:pretty}
+
+/* first screen */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+nav{display:flex;gap:clamp(16px,3vw,40px);padding:8px var(--g);font-weight:600}
+nav a{padding:10px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto}
+h1{font-size:13.8vw;padding:.08em var(--g) .22em;white-space:nowrap;margin-left:-.04em}
+.sig{--x:50%;position:relative;flex:1;min-height:360px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;overflow:hidden}
+.lay{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,1.6vh,18px);padding:14px 0 16px}
+.dev{background:var(--ox);color:var(--lilac);clip-path:inset(0 0 0 var(--x))}
+.role{font-size:clamp(20px,4.6vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.15}
+.eng .role{width:var(--x);text-align:right;padding-right:.45em}
+.dev .role{margin-left:var(--x);padding-left:.45em}
+.wave{width:100%;height:100%;padding:0 var(--g);display:block;overflow:visible}
+.wave path{fill:none;stroke:var(--ox);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.bits,.chars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0 var(--g);text-align:center}
+.bits{grid-template-rows:repeat(8,minmax(0,1fr));align-items:center;font-size:clamp(14px,1.7vw,26px);line-height:1}
+.bits i{font-style:normal;opacity:.38}
+.bits i.on{opacity:1;font-weight:700}
+.chars{font-weight:700;font-size:clamp(17px,2vw,30px);line-height:1.2;white-space:pre}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:8px;margin-left:-4px;background:var(--red);pointer-events:none}
+.bar::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--red)}
+.bar::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:14px;height:14px;margin:-7px;border:solid var(--ox);border-width:0 2.5px}
+#pos{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+#pos:focus-visible~.bar{outline:3px solid #fff}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px var(--g);background:var(--red)}
+.try label{margin-right:auto}
+.try input{font:700 18px/1 "Familjen Grotesk",system-ui,sans-serif;color:inherit;background:none;border:0;border-bottom:2px solid;border-radius:0;height:44px;width:11em}
+.try input:focus-visible{outline-color:var(--ox)}
+
+/* statement */
+.about{display:grid;gap:clamp(36px,5vw,80px)}
+.about h2{font-size:clamp(48px,11.4vw,200px)}
+.about .big{margin-left:auto}
+
+/* work */
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 5vw;align-items:end;padding:clamp(40px,5.5vw,88px) 0;border-top:2px solid}
+.job h3{grid-column:1/-1}
+.pale>h2{margin-bottom:clamp(40px,6vw,96px)}
+.show{font-weight:700;font-size:clamp(76px,15vw,250px);line-height:.8;letter-spacing:-.06em}
+.show+small,.job small{display:block;font-size:16px;margin-top:14px}
+.cmd{font:600 clamp(17px,2.2vw,34px)/1.3 ui-monospace,Consolas,Menlo,monospace;letter-spacing:-.03em;background:var(--ox);color:var(--lilac);padding:1.1em;white-space:nowrap;overflow-x:auto}
+.verbs{font-weight:700;font-size:clamp(28px,4vw,64px);line-height:1.05;letter-spacing:-.04em}
+.links{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:18px;font-weight:700}
+.links a{padding:10px 0}
+.more li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 5vw;padding:clamp(24px,2.6vw,42px) 0;border-top:1px solid}
+.more b{font-size:clamp(26px,3.2vw,52px);line-height:1.02;letter-spacing:-.035em}
+.more small{font-size:16px;display:block;margin-top:8px}
+.more{border-bottom:2px solid;border-top:1px solid}
+
+/* research and results */
+.paper h2{font-size:clamp(44px,8.6vw,150px);margin-bottom:.45em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 5vw}
+.wins{background:var(--lilac);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.wins div{padding:clamp(48px,7vw,120px) var(--g)}
+.wins div+div{background:var(--red)}
+.wins .show{font-size:clamp(84px,16vw,300px);line-height:.95;white-space:nowrap;margin-bottom:.16em}
+.wins p{font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:22em}
+
+/* tools */
+dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4px 5vw;padding:clamp(18px,2vw,30px) 0;border-top:1px solid}
+dd{font-size:clamp(22px,2.9vw,46px);font-weight:600;line-height:1.12;letter-spacing:-.03em}
+dt{padding-top:.3em}
+
+/* contact */
+footer{background:var(--red);padding:clamp(72px,10vw,160px) var(--g) 28px}
+footer h2{font-size:clamp(52px,12.4vw,220px)}
+.mail{display:inline-block;margin:clamp(32px,4vw,64px) 0;font-weight:700;font-size:clamp(17px,3.3vw,54px);letter-spacing:-.03em;padding:8px 0}
+.social{display:flex;flex-wrap:wrap;gap:0 32px;border-top:2px solid;padding-top:12px;font-weight:700}
+.social a{padding:12px 0}
+.social span{margin-left:auto;padding:12px 0;font-weight:400}
+
+@media(max-width:760px){
+ h1{font-size:20.6vw;line-height:.84;white-space:normal;padding-bottom:.2em}
+ .job,.two,.more li,dl>div{grid-template-columns:minmax(0,1fr)}
+ .about .big{margin-left:0}
+ .sig{min-height:330px}
+ .wave path{stroke-width:2}
+}
+@media(max-width:560px){.wins{grid-template-columns:minmax(0,1fr)}.social span{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Main"><a href="https://github.com/Debkumar-Baksi">GitHub</a><a href="#work">Work</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+  <h1>Debkumar Baksi</h1>
+  <div class="sig" id="sig">
+    <div class="lay eng"><p class="role">engineer</p><svg class="wave" id="wave" preserveAspectRatio="none" aria-hidden="true"><path/></svg><p class="chars" aria-hidden="true"></p></div>
+    <div class="lay dev"><p class="role">developer</p><div class="bits" id="bits" aria-hidden="true"></div><p class="chars" aria-hidden="true"></p></div>
+    <input type="range" id="pos" min="28" max="72" value="50" aria-label="Move the bar between the engineer view, a waveform, and the developer view, bits">
+    <div class="bar"></div>
+  </div>
+  <div class="try"><label for="word">My name in ASCII, one bit per line. Drag the bar, or type yours.</label><input id="word" maxlength="14" value="Debkumar Baksi" autocomplete="off" spellcheck="false"></div>
+</header>
+
+<main>
+<section class="band dark about">
+  <h2>I rebuild things to find out how they work.</h2>
+  <p class="big">Git. Backpropagation. A compiler. A blockchain. If I use it and don’t understand it, it ends up on my list. I’m from Kolkata, India, I work mostly in Python and machine learning, and away from the keyboard I’m into martial arts.</p>
+</section>
+
+<section class="band pale" id="work">
+  <h2>Work</h2>
+
+  <article class="job">
+    <h3>Prometheus</h3>
+    <div><p class="show">97.8%</p><small>on its handwritten digit test set</small></div>
+    <div><p class="big">AI you can take apart. Six small, readable projects, from regression on a CSV to a GPT-style language model with its own tokenizer. The neural network is pure NumPy, with backprop and Adam written by hand.</p>
+    <small>Python, NumPy, PyTorch</small>
+    <p class="links"><a href="https://project-prometheus-dkb.vercel.app">Live site</a><a href="https://github.com/Debkumar-Baksi/PROJECT_PROMETHEUS">Code</a></p></div>
+  </article>
+
+  <article class="job">
+    <h3>ftree</h3>
+    <div class="cmd" tabindex="0" role="group" aria-label="Example command">$ ftree --du -L 1 -S</div>
+    <div><p class="big">Finds the folder eating your disk. A tree and ls in one C++17 file with zero dependencies, and the same flags on Windows, Linux and macOS.</p>
+    <small>C++17, command line</small>
+    <p class="links"><a href="https://github.com/Debkumar-Baksi/tree_file_viewer">Code</a></p></div>
+  </article>
+
+  <article class="job">
+    <h3>Write yourself a Git</h3>
+    <p class="verbs">init, add, commit, log, status, checkout</p>
+    <div><p class="big">The best way to understand Git is to build Git. Blobs, trees, commits, refs and the index, from scratch in Python.</p>
+    <small>Python, Git internals</small>
+    <p class="links"><a href="https://github.com/Debkumar-Baksi/Write_Yourself_A_Git">Code</a></p></div>
+  </article>
+
+  <ul class="more">
+    <li><b>Hardware Trojan detection</b><div><p>A framework that hunts for malicious logic hidden in circuits. It parses ISCAS benchmarks, simulates them gate by gate, and evolves test patterns with a genetic algorithm to trigger the rarest gates.</p><small>Final year group project, Sep 2025 – Jul 2026</small></div></li>
+    <li><b>Credit card fraud detection</b><div><p>A classifier for fraudulent transactions, chosen after comparing more than three algorithms, with SMOTE to handle class imbalance.</p><small>Group project, Jan – Mar 2025. scikit-learn, Pandas</small></div></li>
+    <li><b><a href="https://github.com/Debkumar-Baksi/Predictive_Analytics_Web_Application">Predictive analytics app</a></b><div><p>A TensorFlow neural network, trained on synthetic data, behind an interface that returns outcome probabilities in real time.</p><small>November 2025. TensorFlow/Keras</small></div></li>
+    <li><b><a href="https://github.com/Debkumar-Baksi/basic_compiler">Compiler</a></b><p>Math expressions down to assembly, in Python.</p></li>
+    <li><b><a href="https://github.com/Debkumar-Baksi/Java-Blockchain">Blockchain</a></b><p>SHA-256 hashing and proof of work, in Java.</p></li>
+    <li><b>Linear regression</b><p>Once in <a href="https://github.com/Debkumar-Baksi/Linear_Regression_In_C">C</a>, then again in <a href="https://github.com/Debkumar-Baksi/Linear_Regression_Rust">Rust</a>.</p></li>
+  </ul>
+</section>
+
+<section class="band dark paper" id="research">
+  <h2>Making language models hallucinate less.</h2>
+  <div class="two">
+    <p class="big">KG-Augmented RAG: Leveraging Knowledge Graphs in Retrieval-Augmented Generation for Hallucination Mitigation in Large Language Models</p>
+    <div><p>Presented at the CIIR International Conference 2026 and published in Springer Nature’s LNNS series. I contributed to the concept and method for joining knowledge graphs with RAG, then to the implementation, experiments and analysis.</p><p style="margin-top:1em">Research contributor, Sep 2025 – Mar 2026</p></div>
+  </div>
+</section>
+
+<section class="wins" aria-label="Hackathons">
+  <div><p class="show">1st</p><p>of 140+ teams at JIS Ideajam 2025, with the credit card fraud detection system.</p></div>
+  <div><p class="show">Top 10</p><p>at the TechStorm Hackathon organised by IIM Calcutta, as a regional finalist.</p></div>
+</section>
+
+<section class="band pale">
+  <h2>Tools and training</h2>
+  <dl>
+    <div><dt>Languages</dt><dd>Python, C, C++, Rust, Java, Kotlin, JavaScript, SQL</dd></div>
+    <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, OpenCV, LLMs, RAG, agents, Ollama</dd></div>
+    <div><dt>Web</dt><dd>Django, Flask, Tailwind CSS, Bootstrap</dd></div>
+    <div><dt>Data</dt><dd>MySQL, MongoDB, SQLite, SQL Server, Oracle</dd></div>
+    <div><dt>Systems</dt><dd>Linux, Docker, Nginx, Google Cloud, Git, Bash</dd></div>
+    <div><dt>Education</dt><dd>B.Tech in Computer Science and Engineering, Asansol Engineering College, 2022 – 2026</dd></div>
+    <div><dt>Certificates</dt><dd>Oracle Cloud Infrastructure AI Foundations Associate, Harvard CS50, Kaggle Machine Learning</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Building something? Let’s talk.</h2>
+  <a class="mail" href="mailto:aec.cse.debkumarbaksi@gmail.com">aec.cse.debkumarbaksi@gmail.com</a>
+  <div class="social"><a href="https://github.com/Debkumar-Baksi">GitHub</a><a href="https://www.linkedin.com/in/debkumar-baksi-269738279/">LinkedIn</a><a href="https://www.instagram.com/dkbaksi/">Instagram</a><a href="https://x.com/dkbaksi">X</a><span>Powered by caffeine.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), sig=$('#sig'), pos=$('#pos'), word=$('#word'), bits=$('#bits'), wave=$('#wave');
+
+// Each character is one clock tick; each of the eight rows is one bit, D7 at the top.
+function draw(){
+  const text=word.value.replace(/[^\x20-\x7e]/g,'')||'Debkumar Baksi';
+  const codes=[...text].map(c=>c.charCodeAt(0));
+  let d='';
+  bits.textContent='';
+  for(let row=0;row<8;row++){
+    codes.forEach((c,i)=>{
+      const on=c>>(7-row)&1, y=row*10+(on?2:8);
+      d+=(i?'V':'M0 ')+y+'H'+(i+1)*10;
+    });
+  }
+  for(const c of codes)for(let b=7;b>=0;b--){
+    const el=document.createElement('i'), on=c>>b&1;
+    el.textContent=on; if(on)el.className='on';
+    bits.append(el);
+  }
+  wave.setAttribute('viewBox','0 0 '+codes.length*10+' 80');
+  wave.firstElementChild.setAttribute('d',d);
+  document.querySelectorAll('.chars').forEach(p=>p.replaceChildren(...[...text].map(c=>Object.assign(document.createElement('span'),{textContent:c}))));
+}
+const move=v=>{v=Math.min(72,Math.max(28,v));pos.value=v;sig.style.setProperty('--x',v+'%')};
+let held=false, touched=false;
+const at=e=>{const r=sig.getBoundingClientRect();move((e.clientX-r.left)/r.width*100)};
+sig.addEventListener('pointerdown',e=>{held=touched=true;sig.setPointerCapture(e.pointerId);at(e)});
+sig.addEventListener('pointermove',e=>{if(held)at(e)});
+for(const n of ['pointerup','pointercancel'])sig.addEventListener(n,()=>held=false);
+pos.addEventListener('input',()=>{touched=true;move(+pos.value)});
+word.addEventListener('input',draw);
+draw();
+
+// One short sweep on load shows that the bar moves.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let t0;
+  const step=t=>{
+    t0??=t; const p=Math.min(1,(t-t0)/1400);
+    if(touched)return;
+    move(50+20*(1-p)**2*Math.cos(p*Math.PI*2));
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+}
+</script>
+</body>
+</html>
